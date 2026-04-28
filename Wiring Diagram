@@ -1,0 +1,40 @@
+
+#Wiring Diagram (Simple Explanation)
+
+---
+
+## Motors (via L298N)
+
+### Left Motor:
+- IN1 → GPIO 12  
+- IN2 → GPIO 14  
+- ENA → GPIO 13 (speed control)
+
+### Right Motor:
+- IN3 → GPIO 27  
+- IN4 → GPIO 26  
+- ENB → GPIO 25 (speed control)
+
+ENA/ENB control speed using PWM  
+IN pins control direction (forward/reverse)
+
+---
+
+## Servo (Steering)
+
+- Signal → GPIO 33  
+- Power → 5V external  
+- Ground → shared ground  
+
+---
+
+## Important Power Rule
+**DO NOT power motors or servo from ESP32**
+
+Instead:
+- Use battery for motors
+- Use regulated 5V for servo
+- Connect all grounds together
+
+---
+
